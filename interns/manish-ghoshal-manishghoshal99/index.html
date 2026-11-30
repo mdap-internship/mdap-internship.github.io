@@ -345,6 +345,9 @@
     
     
 
+    
+    
+
 
                 
                 
@@ -497,11 +500,13 @@
     <div class="markdown-body">
         <h1 id="about-me">About me</h1>
 
+<figure class="sr-photo sr-photo--aside sr-photo--portrait">
 <p><img src="assets/img/profile-photo.jpg" width="240" height="240" alt="Manish Ghoshal" /></p>
+</figure>
 
-<p>I’m a data scientist and AI engineer, which mostly means matrix multiplications. My favourite thing a model can say is that it isn’t sure.</p>
+<p>I’m a data scientist and AI engineer, finishing a Master of Data Science at the University of Melbourne. This semester I joined the SmartRedact project at MDAP, and my part was keeping track of who is who in coroners’ findings.</p>
 
-<p>I’m studying a Master of Data Science at the University of Melbourne. I’ve chosen AI for healthcare whenever I could, from a medical chatbot to noise detection for a wearable heart monitor, and along the way I’ve led teams and worked closely with clients. You can find more of my projects on my <a href="https://manish-devfolio.vercel.app/">portfolio website</a>.</p>
+<p>Much of my other work has been in AI for healthcare, from a medical chatbot to a wearable heart monitor that has to tell a heartbeat from noise. I’ve also led teams and worked closely with clients. You can find more of my projects on my <a href="https://manish-devfolio.vercel.app/">portfolio website</a>.</p>
 
 <p>Most of what I do for fun comes down to how things work and what they mean. I’ve always been into reverse engineering. I also write and read a lot, philosophy included, and museums pull me in because every painting holds two stories, the one behind it and the one it tells. The rest is play. I play four instruments, keep a music library that refuses to pick a genre, and love basketball, badminton and chess, with a rating over 2000 on chess.com.</p>
 
@@ -574,23 +579,92 @@
 
 <h3 id="still-flagged-and-that-is-the-point">Still flagged, and that is the point</h3>
 
-<p>A privacy tool is only useful if people can trust what it did. When this one is unsure, it says so, and a person makes the call. The same goes for whole pages. A page the system could not read is marked as not checked, never as clean. Hide the people, keep the story, flag the doubts.</p>
+<p>A privacy tool is only useful if people can trust what it did. When this one is unsure, it says so, and a person makes the call. The same goes for whole pages. A page the system could not read is marked as not checked, never as clean.</p>
+
+<p class="sr-line">Hide the people, keep the story, <mark>flag the doubts</mark>.</p>
 
 <h2 id="my-role-achievements-and-learnings">My role, achievements and learnings</h2>
 
+<figure class="sr-photo">
+<p><img src="assets/img/whiteboard.jpg" width="1600" height="624" alt="Manish at a whiteboard in a meeting room, pointing at a sketch of the name-linking rule and of where his component fits. Code is on a screen behind him." /></p>
+<figcaption>
+<p>Walking through the rule and where my part fits.</p>
+</figcaption>
+</figure>
+
 <p>I owned the name-linking stage of the pipeline, from choosing the model to designing its rules. I tested it against findings annotated by hand, looked closely at where it went wrong, and documented its limits and known exceptions so others can check them. Then I handed it to the project’s software engineers on a data contract we worked out together, so my part returns exactly what their system expects.</p>
+
+<figure class="sr-demo sr-demo--contract">
+<p class="sr-demo__label">One invented text, shared by both sides</p>
+<p class="sr-demo__source"><mark class="sr-demo__p1">Dr Mara Quill</mark> spoke with <mark class="sr-demo__p2">Tom Quill</mark> in Ballarat on 4 May 2025. <mark class="sr-demo__p1">Mara</mark> said <mark class="sr-demo__p2">Tom</mark> had left the farm early, and <mark class="sr-demo__p3">Quill</mark> agreed.</p>
+<p class="sr-demo__label">What my part returns, as three linked tables</p>
+<div class="sr-demo__grid">
+<p class="sr-demo__head">Spans <span>position in the text</span></p>
+<p class="sr-demo__head">Groups <span>same wording</span></p>
+<p class="sr-demo__head">Identities <span>code name</span></p>
+<p><span class="sr-demo__chip sr-demo__p1">Dr Mara Quill</span> <span class="sr-demo__pos">0 to 13</span></p>
+<p class="sr-demo__key">C0</p>
+<p><span class="sr-demo__chip sr-demo__p1">PERSON_1</span></p>
+<p><span class="sr-demo__chip sr-demo__p2">Tom Quill</span> <span class="sr-demo__pos">25 to 34</span></p>
+<p class="sr-demo__key">C1</p>
+<p><span class="sr-demo__chip sr-demo__p2">PERSON_2</span></p>
+<p><span class="sr-demo__chip sr-demo__p1">Mara</span> <span class="sr-demo__pos">62 to 66</span></p>
+<p class="sr-demo__key">C2</p>
+<p><span class="sr-demo__chip sr-demo__p1">PERSON_1</span></p>
+<p><span class="sr-demo__chip sr-demo__p2">Tom</span> <span class="sr-demo__pos">72 to 75</span></p>
+<p class="sr-demo__key">C3</p>
+<p><span class="sr-demo__chip sr-demo__p2">PERSON_2</span></p>
+<p><span class="sr-demo__chip sr-demo__p3">Quill</span> <span class="sr-demo__pos">105 to 110</span></p>
+<p class="sr-demo__key">C4</p>
+<p><span class="sr-demo__chip sr-demo__p3">PERSON_3</span></p>
+</div>
+<p class="sr-demo__label">One check before anyone sees it</p>
+<div class="sr-demo__cases">
+<div class="sr-demo__case">
+<p><span class="sr-demo__chip sr-demo__p2">Complete</span></p>
+<p class="sr-demo__verdict">The tables agree with each other and with the text, so the receiving system can show the result to a reviewer.</p>
+</div>
+<div class="sr-demo__case">
+<p><span class="sr-demo__chip sr-demo__doubt">Failed or partial</span></p>
+<p class="sr-demo__verdict">The result is refused, and nothing is shown.</p>
+</div>
+</div>
+<figcaption>
+<p>Each row follows one name through the three tables, and matching colours mean the same person. Quill fits two people, so it keeps a code name of its own. Places and dates travel the same way. Every name here is invented.</p>
+</figcaption>
+</figure>
 
 <p>The result is a linking stage that does not guess, with tests that check it and an invented example that anyone can run.</p>
 
 <p>My main technical lesson came from choosing a model. The strongest public model I found for linking names could not be used, because its licence restricted reuse. I now check a model’s licence and test it on my longest documents before I rely on it.</p>
 
+<h2 id="my-supervisors">My supervisors</h2>
+
+<p>I was supervised by <a href="https://findanexpert.unimelb.edu.au/profile/887453-eduard-hovy">Eduard Hovy</a>, the Executive Director of Melbourne Connect and a professor in the School of Computing and Information Systems, and <a href="https://people.eng.unimelb.edu.au/misticam/">Mel Mistica</a>, a computational linguist and Research Data Specialist at MDAP who also co-coordinates the internship program.</p>
+
+<p>Ed and Mel gave me a real piece of the project from our first meeting and then trusted me with it, and that trust is what I’m most grateful for. They made time for me all semester and asked the questions I hadn’t thought to ask, and they stayed patient while I found my way to better answers. Whenever I was stuck or unsure, they made it easy to ask, and I left those conversations with a clearer idea of what to do next. I couldn’t have asked for more supportive people to learn from.</p>
+
 <h2 id="about-my-experience">About my experience</h2>
+
+<figure class="sr-photo sr-photo--aside">
+<p><img src="assets/img/desk.jpg" width="720" height="787" alt="Manish at a desk with a laptop and a mug, in front of a Melbourne Data Analytics Platform banner." /></p>
+<figcaption>
+<p>At the MDAP office.</p>
+</figcaption>
+</figure>
 
 <p>I arrived wanting to build, and MDAP taught me to check. University gave me useful methods, and the internship asked whether they suited the problem and whether their results could be trusted. Some of the tools I relied on failed without warning, so a finished run stopped being proof that the work was right.</p>
 
 <p>I also learnt to explain the work to different readers. Supervisors and engineers need different things from an update, so I began each one with a plain sentence and kept the detail for whoever needed it. And I learnt to ask early what other people needed from my part, before building it alone.</p>
 
 <p>Orientation warned us to expect early overwhelm, and on day one I got lost finding the meeting room. From then on, I met so many brilliant people, and every one of them was kind and supportive. Each had a speciality I knew little about and a story worth hearing, and they shared both generously while I shared some of mine. Nobody made me feel out of place for asking, and that, together with the fortnightly seminars, made me want to do my best.</p>
+
+<figure class="sr-photo">
+<p><img src="assets/img/final-room.jpg" width="1224" height="680" alt="Manish seen from behind at a tall window, looking over the Melbourne skyline at night." /></p>
+<figcaption>
+<p>The room where we gave our final presentations, after hours.</p>
+</figcaption>
+</figure>
 
 <p>My final semester has asked a lot of me. I’ve given it my best, and I’m grateful to everyone who has helped along the way.</p>
 

@@ -1,3 +1,6 @@
+/* Reading font for the running text, from the same font service the site already uses. */
+@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap");
+
 /* Demo figure on this profile. Every rule is scoped to .sr-demo, and the colours come from
    the site's own variables, so light and dark mode both work. */
 
@@ -86,6 +89,8 @@
     color: var(--text-secondary);
     font-size: 0.92rem;
     line-height: 1.6;
+    text-align: center;
+    text-wrap: balance;
 }
 
 /* The rule figure tests three short names against the full names in an invented finding.
@@ -142,5 +147,154 @@
 @media (prefers-reduced-motion: reduce) {
     .sr-demo__step::before {
         animation: none;
+    }
+}
+
+/* The data contract figure follows one invented text through the three tables. */
+.sr-demo--contract {
+    padding: 1rem 1.1rem;
+}
+
+.sr-demo--contract figcaption {
+    padding: 0.75rem 0 0;
+}
+
+.sr-demo .sr-demo__source {
+    margin: 0.45rem 0 1rem;
+    font-size: 1.05rem;
+    line-height: 1.9;
+}
+
+.sr-demo__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 0.7fr) minmax(0, 1fr);
+    gap: 0.5rem 0.9rem;
+    align-items: center;
+    margin: 0.45rem 0 1rem;
+    padding: 0.8rem 0.9rem;
+    border-radius: 8px;
+    background: var(--bg);
+}
+
+.sr-demo .sr-demo__head {
+    padding-bottom: 0.15rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.sr-demo__head span {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    font-weight: 400;
+}
+
+.sr-demo__pos,
+.sr-demo .sr-demo__key {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.sr-demo__pos {
+    margin-left: 0.3rem;
+}
+
+/* Photos. Each is a figure with a caption, and the small one sits beside the text. */
+.sr-photo {
+    margin: 1.75rem 0;
+}
+
+.sr-photo p {
+    margin: 0;
+}
+
+.sr-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+}
+
+.sr-photo figcaption {
+    padding-top: 0.5rem;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.sr-photo--aside {
+    float: right;
+    width: clamp(200px, 33%, 300px);
+    margin: 0.35rem 0 1.25rem 2rem;
+}
+
+/* The line the project comes down to, set apart from its paragraph. */
+.sr-line {
+    max-width: 46rem;
+    margin: 1.5rem 0 0;
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+}
+
+.sr-line mark {
+    color: inherit;
+    padding: 0.05rem 0.35rem;
+    border-radius: 6px;
+    background: rgba(210, 153, 34, 0.3);
+}
+
+/* Reading width. Running text keeps to a comfortable line, and figures use the full column.
+   It is set in the reading font and justified, and words may break at a hyphen so the gaps
+   between them stay even. Headings, captions and figures keep the site's own font. */
+.markdown-body > p,
+.markdown-body > ul,
+.markdown-body > ol {
+    max-width: 46rem;
+    font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+    font-size: 1.125rem;
+    line-height: 1.65;
+    text-align: justify;
+    text-wrap: pretty;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 7 3 3;
+}
+
+.markdown-body > .sr-line {
+    margin: 1.5rem 0 0;
+    font-family: var(--font-sans);
+    font-size: 1.3rem;
+    line-height: 1.4;
+    text-align: left;
+    -webkit-hyphens: manual;
+    hyphens: manual;
+}
+
+.markdown-body > h2 {
+    clear: both;
+}
+
+@media (max-width: 640px) {
+    .sr-photo--aside {
+        float: none;
+        width: 100%;
+        max-width: 24rem;
+        margin: 1.5rem 0;
+    }
+
+    .sr-photo--portrait {
+        max-width: 15rem;
+        margin: 0 auto 1.25rem;
+    }
+
+    .sr-demo__pos {
+        display: block;
+        margin-left: 0;
     }
 }
