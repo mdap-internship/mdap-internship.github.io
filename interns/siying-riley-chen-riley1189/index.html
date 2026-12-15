@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Name</title>
+    <title>Siying (Riley) Chen</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -62,6 +62,9 @@
 
                 
 
+
+    
+    
 
     
     
@@ -462,7 +465,7 @@
 <article class="intern-profile">
     <header class="intern-header">
         <h1>
-            Your Name
+            Siying (Riley) Chen
             
             <a class="github-link" href="https://github.com/Riley1189" target="_blank" rel="noopener">
                 <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -476,8 +479,8 @@
         <p class="intern-meta">2026 S2 cohort</p>
         
         <p class="intern-degree">
-            Master of Data Wrangling
-            <span class="intern-faculty">(Dark Arts)</span>
+            Master of Software Engineering
+            <span class="intern-faculty">(Engineering and IT)</span>
         </p>
         
         
@@ -485,13 +488,13 @@
             
             
             <li class="intern-project">
-                <span class="intern-project-title">Project 1</span>
+                <span class="intern-project-title">EMOTE</span>
                 
                 
                 
                 <span class="intern-project-supervisors">
                     <span class="intern-project-supervisors-label">Supervised by</span>
-                    <span class="intern-project-supervisors-names">Gabriele Marini</span>
+                    <span class="intern-project-supervisors-names">Daniel Russo-Batterham</span>
                 </span>
                 
             </li>
@@ -499,13 +502,13 @@
             
             
             <li class="intern-project">
-                <span class="intern-project-title">Project 2</span>
+                <span class="intern-project-title">Spotify Unwrapped</span>
                 
                 
                 
                 <span class="intern-project-supervisors">
                     <span class="intern-project-supervisors-label">Supervised by</span>
-                    <span class="intern-project-supervisors-names">Mel Mistica, Gabriele Marini</span>
+                    <span class="intern-project-supervisors-names">Amanda Belton, Daniel Russo-Batterham</span>
                 </span>
                 
             </li>
@@ -515,26 +518,69 @@
         
     </header>
     <div class="markdown-body">
-        <p>This will be your very own page!</p>
+        <h1 id="about-me">About me</h1>
 
-<p>Make sure your repository is named <code class="language-plaintext highlighter-rouge">intern-your_name</code> (for instance mine would be <code class="language-plaintext highlighter-rouge">intern-gabry</code>) so our website will pick it up automatically. You should be able to rename your repository from GitHub, under Settings. No worries if you forget, I can always go back and change it if needed!</p>
+<p>I’m Riley, a Master of Software Engineering student and an MDAP intern in Semester 2, 2026. I’m interested in how data can help us understand people: how they feel, think and behave.</p>
 
-<p>You might have noticed this file has a header at the top with some metadata. Write down the titles and the name of your supervisors for each project. Some of you might be working on more than one project, make sure to remove the extra lines if you don’t need them!</p>
-
-<p>Also make sure to update degree and faculty! These are just for us at MDAP and to showcase the diversity of disciplines from MDAP interns :)</p>
-
-<h1 id="about-me">About me</h1>
-
-<p>(Optional) Feel free to write a few lines about you, what you’re studying, what you’re passionate about…</p>
+<p>I came to MDAP hoping to learn how real research projects work and how data is used in them. Both of my projects are about people, which is an area I’d like to keep learning about.</p>
 
 <h1 id="interns-report">Intern’s report</h1>
 
-<p>You can always add links like <a href="https://www.unimelb.edu.au/mdap">this</a></p>
+<h2 id="emote">EMOTE</h2>
 
-<p>Remember to change your profile-photo, make sure it’s got the same name <code class="language-plaintext highlighter-rouge">assets/img/profile-photo.png</code>, just replace the one already there as a placeholder!
-<img src="/interns/your-name-riley1189/assets/img/profile-photo.png" alt="MDAP-intern identicon profile photo :)" /></p>
+<p><a href="https://emotedatabase.com/">EMOTE</a> (Everyday Measures Of Temporal Emotions) is a database for emotion research. It brings together the questionnaires from 42 experience-sampling and diary studies, about 13,000 questions, so researchers can find the questions they need and request the data behind them.</p>
 
-<p>Remember to make at least 1 commit, otherwise the main website’s repository will not pick up your profile (this is to avoid showing empty profiles on the page)</p>
+<p><img src="/interns/siying-riley-chen-riley1189/assets/img/emote-website.png" alt="The EMOTE website" /></p>
+
+<p>The same feeling is often asked in different words and stored under different variable names, so a keyword search misses related questions. My part was to find questions that are shared across datasets, so different studies can be compared.</p>
+
+<h3 id="question-map">Question map</h3>
+
+<p>Built an interactive map of all 6,289 question wordings. Each wording is embedded with <a href="https://huggingface.co/BAAI/bge-large-en-v1.5"><code class="language-plaintext highlighter-rouge">BAAI/bge-large-en-v1.5</code></a> and placed in 2D with UMAP, so questions with similar meaning sit close together. Six colour layers (three construct levels, dataset, response format and questionnaire name) show how groups of questions relate. Users can search, click a dot to see every study that uses it, keep one colour bright, and export a selection to CSV or Excel.</p>
+
+<p><img src="/interns/siying-riley-chen-riley1189/assets/img/emote-item-map.png" alt="The EMOTE question map, coloured by response format" /></p>
+
+<h3 id="what-the-map-shows">What the map shows</h3>
+
+<ul>
+  <li>24% of wordings are used by two or more datasets. Two climate diary studies alone share 119 questions.</li>
+  <li>Questions that sit close together usually share a construct label.</li>
+  <li>For questions without a label, the map suggests one from the 15 nearest labelled questions. For example, “I don’t know what’s going on inside me.” gets <em>alexithymia</em> (40%), a starting point for the team.</li>
+</ul>
+
+<p><img src="/interns/siying-riley-chen-riley1189/assets/img/emote-grey-dot.png" alt="An unlabelled question and the construct the map suggests for it" /></p>
+
+<h3 id="response-scale-cleaning">Response scale cleaning</h3>
+
+<p>The same five-point agree–disagree scale was recorded in 27 different ways, such as <code class="language-plaintext highlighter-rouge">1,2,3,4,5</code>, <code class="language-plaintext highlighter-rouge">12345</code>, or all its labels typed into one cell. Wrote rules that group scales by the shape of their levels and their lowest and highest labels: glued digits are split when they match the labels, scales that differ by a constant are merged, reversed scales get their own group, and unclear cases are flagged for review. Original values are always kept. About 2,300 scale records became 497 response formats.</p>
+
+<p><img src="/interns/siying-riley-chen-riley1189/assets/img/emote-response-format.png" alt="The response format layer with the five-point agree–disagree scale highlighted" /></p>
+
+<h2 id="spotify-unwrapped">Spotify Unwrapped</h2>
+
+<p>Spotify Unwrapped studies how people relate to their own listening data and to Spotify’s recommendation algorithm, using participants’ Spotify data exports and interviews. I started as the participant in a mock interview, then worked on two pieces.</p>
+
+<h3 id="emotion-in-song-lyrics">Emotion in song lyrics</h3>
+
+<p>Trained a text classifier (TF-IDF and logistic regression) on 2,568 song lyrics labelled with four moods: happy, angry, sad and calm. It reached about 71% accuracy on songs it had not seen, and I used it to label an open dataset of 8,556 English songs.</p>
+
+<h3 id="ai-generated-mock-interviews">AI-generated mock interviews</h3>
+
+<p>Generated eight mock interviews with AI, built on real listening data from Amanda and me. Only the attitude and speaking style are invented: some like the algorithm, some are neutral, some don’t trust it, and some change their mind. Because the right answers are known, the interviews can be used to test methods for splitting an interview by question and detecting attitudes towards the algorithm.</p>
+
+<h1 id="supervisors">Supervisors</h1>
+
+<p><strong><a href="https://findanexpert.unimelb.edu.au/profile/551741-daniel-russo-batterham">Daniel Russo-Batterham</a></strong>, Senior Research Fellow, Data Specialist, School of Computing and Information Systems. Supervised my work on EMOTE and Spotify Unwrapped.</p>
+
+<p><strong><a href="https://findanexpert.unimelb.edu.au/profile/865342-amanda-belton">Amanda Belton</a></strong>, Research Data Specialist, School of Computing and Information Systems. Supervised my work on Spotify Unwrapped.</p>
+
+<h1 id="about-my-experience">About my experience</h1>
+
+<p>This was my first research project. I learned to ask “why are we doing this?” before building anything, to share progress and questions early instead of waiting until a piece is finished, and how research meetings work. It also showed me how much I still have to learn.</p>
+
+<h1 id="thanks">Thanks</h1>
+
+<p>Thank you to the EMOTE and Spotify team and everyone at MDAP for being so kind and supportive.</p>
 
     </div>
 </article>
